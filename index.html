@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Diabetes Prediction System</h1>
+        <img src="{{ url_for('static', filename='images/diabetes1.jpg') }}" alt="Diabetes Awareness">
+        
+        <form id="diabetesForm">
+            <label>Pregnancies: <input type="number" id="pregnancies" required></label>
+            <label>Glucose: <input type="number" id="glucose" required></label>
+            <label>Blood Pressure: <input type="number" id="bloodPressure" required></label>
+            <label>Skin Thickness: <input type="number" id="skinThickness" required></label>
+            <label>Insulin: <input type="number" id="insulin" required></label>
+            <label>BMI: <input type="number" id="bmi" required></label>
+            <label>Diabetes Pedigree Function: <input type="number" id="dpf" step="0.01" required></label>
+            <label>Age: <input type="number" id="age" required></label>
+            <label>Daily Steps: <input type="number" id="dailySteps" required></label>
+            <button type="submit">Predict</button>
+        </form>
+
+        <h2 id="result"></h2>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

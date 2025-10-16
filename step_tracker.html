@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlucoPredict - Step Tracker</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>GlucoPredict</h1>
+                <p>Your Diabetes Risk Assessment Tool</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="assessment.html">Risk Assessment</a></li>
+                    <li><a href="step_tracker.html" class="active">Step Tracker</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="education.html">Learn</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <main>
+            <section class="step-tracker">
+                <h1>Daily Step Count Tracker</h1>
+                
+                <div class="tracker-container">
+                    <div class="tracker-form">
+                        <h2>Track Your Daily Steps</h2>
+                        <p>Regular physical activity is key to preventing diabetes. Aim for at least 7,000 steps daily.</p>
+                        
+                        <form id="step-tracker-form" action="/step_tracker" method="POST">
+                            <div class="form-group">
+                                <label for="date">Select Date</label>
+                                <select id="date" name="date">
+                                    <!-- Dynamically populated by JavaScript -->
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="steps">Number of Steps</label>
+                                <input type="number" id="steps" name="steps" min="0" max="50000" value="5000">
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Add Steps</button>
+                            </div>
+                        </form>
+                        
+                        <div id="step-history" class="step-history hidden">
+                            <h2>Your Step History</h2>
+                            
+                            <div id="step-chart"></div>
+                            
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Steps</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="step-history-table">
+                                    <!-- Populated by JavaScript -->
+                                </tbody>
+                            </table>
+                            
+                            <div class="stats">
+                                <p><strong>Average Steps:</strong> <span id="avg-steps">0</span> steps per day</p>
+                                <p><strong>Maximum Steps:</strong> <span id="max-steps">0</span> steps</p>
+                                
+                                <div id="step-feedback" class="alert info">
+                                    No step data available. Start tracking your steps today!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-sidebar">
+                        <div class="info-card">
+                            <h3>Stay Active</h3>
+                            <p>Regular physical activity has numerous health benefits and is essential for diabetes prevention.</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            <h3>Benefits of Regular Walking</h3>
+                            <ul>
+                                <li>Helps maintain a healthy weight</li>
+                                <li>Lowers blood sugar levels</li>
+                                <li>Improves cardiovascular health</li>
+                                <li>Reduces stress and anxiety</li>
+                                <li>Enhances mood through endorphin release</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2025 GlucoPredict. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="static/js/main.js"></script>
+    <script src="static/js/step_tracker.js"></script>
+</body>
+</html>

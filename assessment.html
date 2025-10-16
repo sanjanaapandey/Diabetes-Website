@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlucoPredict - Risk Assessment</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>GlucoPredict</h1>
+                <p>Your Diabetes Risk Assessment Tool</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="assessment.html" class="active">Risk Assessment</a></li>
+                    <li><a href="step_tracker.html">Step Tracker</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="education.html">Learn</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <main>
+            <section class="assessment">
+                <h1>Diabetes Risk Assessment</h1>
+                <p>Please provide accurate information for the most reliable assessment.</p>
+                
+                <div class="assessment-container">
+                    <div class="assessment-form">
+                        <form id="risk-assessment-form" action="/assessment" method="POST">
+                            <div class="form-row">
+                                <div class="form-column">
+                                    <div class="form-group">
+                                        <label for="pregnancies">Number of Pregnancies</label>
+                                        <input type="number" id="pregnancies" name="pregnancies" min="0" max="20" value="0">
+                                        <small>Number of times pregnant</small>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="glucose">Glucose Level (mg/dL)</label>
+                                        <input type="number" id="glucose" name="glucose" min="0" max="300" value="100">
+                                        <small>Plasma glucose concentration after 2 hours in an oral glucose tolerance test</small>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="blood-pressure">Blood Pressure (mm Hg)</label>
+                                        <input type="number" id="blood-pressure" name="blood_pressure" min="0" max="200" value="70">
+                                        <small>Diastolic blood pressure</small>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="skin-thickness">Skin Thickness (mm)</label>
+                                        <input type="number" id="skin-thickness" name="skin_thickness" min="0" max="100" value="20">
+                                        <small>Triceps skin fold thickness</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-column">
+                                    <div class="form-group">
+                                        <label for="insulin">Insulin Level (mu U/ml)</label>
+                                        <input type="number" id="insulin" name="insulin" min="0" max="900" value="80">
+                                        <small>2-Hour serum insulin</small>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="bmi">BMI (weight in kg/(height in m)²)</label>
+                                        <input type="number" id="bmi" name="bmi" min="0" max="70" step="0.1" value="25.0">
+                                        <small>Body mass index</small>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="dpf">Diabetes Pedigree Function</label>
+                                        <input type="number" id="dpf" name="dpf" min="0" max="3" step="0.01" value="0.5">
+                                        <small>Diabetes pedigree function (scores likelihood based on family history)</small>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="age">Age</label>
+                                        <input type="number" id="age" name="age" min="0" max="120" value="30">
+                                        <small>Age in years</small>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="step-count">Daily Step Count</label>
+                                        <input type="number" id="step-count" name="step_count" min="0" max="50000" value="5000">
+                                        <small>Average number of steps taken daily</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Calculate Risk</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="info-sidebar">
+                        <div class="info-card">
+                            <h3>Medical Consultation</h3>
+                            <p>Regular medical check-ups are essential for early detection and management of diabetes risk factors.</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            <h3>Healthy Lifestyle</h3>
+                            <p>A balanced diet, regular physical activity, and maintaining a healthy weight can significantly reduce your risk of developing diabetes.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="assessment-results" class="assessment-results hidden">
+                    <h2>Your Risk Assessment Results</h2>
+                    
+                    <div id="risk-category" class="risk-category">
+                        <h3>Risk Category: <span id="risk-category-text"></span></h3>
+                        <p>Your probability of developing diabetes: <span id="risk-probability"></span>%</p>
+                    </div>
+                    
+                    <div class="visualization-row">
+                        <div class="visualization-card">
+                            <div id="risk-gauge"></div>
+                        </div>
+                        
+                        <div class="visualization-card">
+                            <div id="feature-comparison"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendations">
+                        <h3>Recommendations</h3>
+                        <ul id="recommendations-list">
+                            <!-- Populated by JavaScript -->
+                        </ul>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button id="new-assessment-btn" class="btn-secondary">Start New Assessment</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2025 GlucoPredict. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="static/js/main.js"></script>
+    <script src="static/js/assessment.js"></script>
+</body>
+</html>
